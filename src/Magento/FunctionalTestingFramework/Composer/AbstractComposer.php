@@ -47,7 +47,21 @@ abstract class AbstractComposer
      */
     public function __construct($composerFile)
     {
-        $this->composer = \Composer\Factory::create(new BufferIO(), $composerFile);
+        try {
+            $this->composer = \Composer\Factory::create(new BufferIO(), $composerFile);
+        } catch (\Exception $e) {
+            $message = $e->getMessage();
+            foreach (array_filter([getenv('GITHUB_TOKEN'), getenv('COMPOSER_AUTH')]) as $secret) {
+                if (is_string($secret) && strlen($secret) > 8) {
+                    $message = str_replace($secret, '[REDACTED]', $message);
+                }
+            }
+            throw new \UnexpectedValueException(preg_replace(
+                ['/gh[oprsu]_[A-Za-z0-9_.\-]+/', '/github_pat_[A-Za-z0-9_]+/'],
+                '[REDACTED]',
+                $message
+            ));
+        }
     }
 
     /**

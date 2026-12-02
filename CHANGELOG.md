@@ -1,6 +1,15 @@
 Magento Functional Testing Framework Changelog
 ================================================
 
+5.3.2
+---------
+### Enhancements
+* Added support for Selenium 4 and Chrome 158
+### Fixes
+* Redacted credentials from Composer error messages
+* Fixed action group schema ambiguity
+* Updated composer dependencies to fix security vulnerabilities
+
 5.3.0
 ---------
 ### Enhancement

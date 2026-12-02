@@ -27,6 +27,14 @@ class ComposerPackageTest extends MagentoTestCase
         $this->composer = new ComposerPackage($composerJson);
     }
 
+    public function testComposerErrorsRedactGithubTokens()
+    {
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('[REDACTED]');
+
+        new ComposerPackage('/nonexistent/ghp_exampletoken123/composer.json');
+    }
+
     /**
      * Test getName()
      */
