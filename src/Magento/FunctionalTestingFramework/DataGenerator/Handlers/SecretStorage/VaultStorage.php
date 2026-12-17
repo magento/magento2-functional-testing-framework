@@ -6,12 +6,11 @@
 
 namespace Magento\FunctionalTestingFramework\DataGenerator\Handlers\SecretStorage;
 
-use Laminas\Diactoros\RequestFactory;
-use Laminas\Diactoros\StreamFactory;
-use Laminas\Diactoros\Uri;
 use GuzzleHttp\Client as GuzzleClient;
 use Magento\FunctionalTestingFramework\Config\MftfApplicationConfig;
 use Magento\FunctionalTestingFramework\DataGenerator\Handlers\CredentialStore;
+use Magento\FunctionalTestingFramework\DataGenerator\Handlers\SecretStorage\Psr7\HttpFactory;
+use Magento\FunctionalTestingFramework\DataGenerator\Handlers\SecretStorage\Psr7\Uri;
 use Magento\FunctionalTestingFramework\Exceptions\TestFrameworkException;
 use Magento\FunctionalTestingFramework\Util\Logger\LoggingUtil;
 use Vault\Client;
@@ -89,8 +88,8 @@ class VaultStorage extends BaseStorage
                     'base_uri' => $baseUrl,
                     'http_errors' => false
                 ]),
-                new RequestFactory(),
-                new StreamFactory()
+                new HttpFactory(),
+                new HttpFactory()
             );
             $this->secretBasePath = $secretBasePath;
         }

@@ -2,7 +2,7 @@
     "name": "magento/magento2-functional-testing-framework",
     "description": "Magento2 Functional Testing Framework",
     "type": "library",
-    "version": "4.3.15",
+    "version": "4.3.16",
     "license": "AGPL-3.0",
     "keywords": ["magento", "automation", "functional", "testing"],
     "config": {
@@ -27,7 +27,6 @@
         "csharpru/vault-php": "^4.2.1",
         "doctrine/annotations": "^1.13",
         "guzzlehttp/guzzle": "^7.3.0",
-        "laminas/laminas-diactoros": "^2.8",
         "monolog/monolog": "^2.3",
         "mustache/mustache": "~2.5",
         "nikic/php-parser": "^4.4",
