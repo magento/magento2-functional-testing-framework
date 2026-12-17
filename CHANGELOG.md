@@ -1,5 +1,12 @@
 Magento Functional Testing Framework Changelog
 ================================================
+4.3.16
+---------
+
+### Fixes
+* Removed the `laminas/laminas-diactoros` dependency from Vault storage,
+  replacing it with custom in-house PSR-7/PSR-17 classes
+
 4.3.15
 ---------
 
